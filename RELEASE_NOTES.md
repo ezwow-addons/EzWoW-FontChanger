@@ -1,7 +1,7 @@
-# v1.0.24
+# v1.0.25
 
 ### 한국어
-- 기존 기능을 재배포했습니다.
+- 글꼴 묶음 제목의 도움말이 제목 옆 빈 곳에서도 뜨던 문제를 수정했습니다.
 
 ### English
-- Rebuilt the existing addon for this release.
+- A font group title's help tooltip no longer shows over the empty space next to the title.
