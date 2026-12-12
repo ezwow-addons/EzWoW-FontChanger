@@ -24,6 +24,7 @@ function ns:ShowFontDiagnostics()
         diagFrame:SetScript("OnDragStart", diagFrame.StartMoving)
         diagFrame:SetScript("OnDragStop", diagFrame.StopMovingOrSizing)
         ns.UIKit:ApplySurface(diagFrame, ns.UIKit.Theme.bgPrimary, ns.UIKit.Theme.accent)
+        if ns.Skin then ns.Skin.Window(diagFrame) end
         diagFrame.rows = {}
         for index = 1, 4 do
             local label = diagFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

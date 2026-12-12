@@ -40,6 +40,7 @@ function ns:RegisterBlizzardOptions()
     ns.UIKit:ApplyBackdrop(open)
     open:SetBackdropColor(0.24, 0.19, 0.11, 0.96)
     open:SetBackdropBorderColor(unpack(Theme.accent))
+    if ns.Skin then ns.Skin.Button(open, "green") end
     open.label = open:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     open.label:SetPoint("CENTER")
     open.label:SetTextColor(unpack(Theme.accent))

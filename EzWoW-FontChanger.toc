@@ -30,6 +30,7 @@
 ## OptionalDeps: EzWoW-MyFonts
 
 Libs\EzWoWGamePad\GamePad.lua
+Libs\EzWoWSkin\Skin.lua
 Libs\EzWoWShare\Share.lua
 Core\Init.lua
 Core\UIKit.lua

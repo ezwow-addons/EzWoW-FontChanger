@@ -55,6 +55,7 @@ function SettingsDialog.buildTestWindow()
     testFrame:SetFrameLevel(parent:GetFrameLevel() + 10)
     testFrame:EnableMouse(true)
     ns.UIKit:ApplySurface(testFrame, Theme.bgPrimary, Theme.accent)
+    if ns.Skin then ns.Skin.Window(testFrame) end
 
     testFrame.title = ns.UIKit:CreateLabel(testFrame, "GameFontNormal", "TOPLEFT", testFrame, "TOPLEFT", 16, -14, Theme.accent)
     testFrame.hint = ns.UIKit:CreateLabel(testFrame, "GameFontHighlightSmall", "TOPLEFT", testFrame, "TOPLEFT", 16, -34, Theme.textMuted)
@@ -102,6 +103,7 @@ function SettingsDialog.buildTestWindow()
     input:SetSize(438, 26)
     input:SetPoint("TOPLEFT", 16, inputTop - 16)
     ns.UIKit:ApplySurface(input, Theme.bgInput, Theme.border)
+    if ns.Skin then ns.Skin.Input(input) end
     input:SetTextInsets(8, 8, 0, 0)
     input:SetAutoFocus(false)
     input:SetFontObject(ChatFontNormal)

@@ -28,6 +28,7 @@ function SettingsDialog.createButton(parent, width, height, text, onClick)
     local button = CreateFrame("Button", nil, parent, "BackdropTemplate")
     button:SetSize(width, height)
     ns.UIKit:ApplySurface(button, Theme.bgSecondary, Theme.border)
+    if ns.Skin then ns.Skin.Button(button, text == "x" and "red") end
     button.label = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     if width < 40 then
         button.label:SetPoint("CENTER")   -- x / + / - buttons: no room for side insets
@@ -130,6 +131,7 @@ function SettingsDialog.buildPicker()
     pickerFrame:EnableMouseWheel(true)
     pickerFrame:SetClampedToScreen(true)
     ns.UIKit:ApplySurface(pickerFrame, Theme.bgPrimary, Theme.accent)
+    if ns.Skin then ns.Skin.Window(pickerFrame) end
     pickerFrame.title = ns.UIKit:CreateLabel(pickerFrame, "GameFontNormal", "TOPLEFT", pickerFrame, "TOPLEFT", 12, -10, Theme.accent, ns:L("PICK_TITLE"))
     pickerFrame.scrollHint = ns.UIKit:CreateLabel(pickerFrame, "GameFontDisableSmall", "BOTTOMRIGHT", pickerFrame, "BOTTOMRIGHT", -12, 10, Theme.textMuted)
     pickerFrame.rows = {}
@@ -288,6 +290,7 @@ function SettingsDialog.buildFamilyWindow()
     familyFrame:EnableMouse(true)
     familyFrame:SetClampedToScreen(true)
     ns.UIKit:ApplySurface(familyFrame, Theme.bgPrimary, Theme.accent)
+    if ns.Skin then ns.Skin.Window(familyFrame) end
     familyFrame.title = ns.UIKit:CreateLabel(familyFrame, "GameFontNormal", "TOPLEFT", familyFrame, "TOPLEFT", 16, -14, Theme.accent)
     familyFrame.hint = ns.UIKit:CreateLabel(familyFrame, "GameFontHighlightSmall", "TOPLEFT", familyFrame, "TOPLEFT", 16, -34, Theme.textMuted)
     familyFrame.hint:SetWidth(368)
@@ -366,6 +369,7 @@ function SettingsDialog.buildTargetBlock(targetKey, index)
     block.title = ns.UIKit:CreateLabel(configFrame, "GameFontNormal", "TOPLEFT", configFrame, "TOPLEFT", 20, top, Theme.accent)
     block.title:SetWidth(280)
     block.title:SetWordWrap(false)
+    if ns.Skin then ns.Skin.Section(block.title) end
     SettingsDialog.attachTip(block.title, "TIP_" .. targetKey)
     block.note = ns.UIKit:CreateLabel(configFrame, "GameFontHighlightSmall", "TOPRIGHT", configFrame, "TOPRIGHT", -20, top - 1, Theme.warning)
     block.note:SetWidth(180)
@@ -494,6 +498,7 @@ end
 function SettingsDialog.buildCustomSection(top)
     local parent = advancedFrame
     parent.customTitle = ns.UIKit:CreateLabel(parent, "GameFontNormal", "TOPLEFT", parent, "TOPLEFT", 20, top, Theme.accent)
+    if ns.Skin then ns.Skin.Section(parent.customTitle) end
     parent.customHint = ns.UIKit:CreateLabel(parent, "GameFontHighlightSmall", "TOPLEFT", parent, "TOPLEFT", 20, top - 20, Theme.textMuted)
     parent.customHint:SetWidth(WINDOW_WIDTH - 40)
     parent.customHint:SetJustifyH("LEFT")
@@ -502,6 +507,7 @@ function SettingsDialog.buildCustomSection(top)
     input:SetSize(330, 26)
     input:SetPoint("TOPLEFT", 20, top - 64)
     ns.UIKit:ApplySurface(input, Theme.bgInput, Theme.border)
+    if ns.Skin then ns.Skin.Input(input) end
     input:SetFontObject(ChatFontNormal)
     input:SetJustifyH("LEFT")
     input:SetTextInsets(8, 8, 0, 0)
@@ -576,6 +582,7 @@ function SettingsDialog.buildLanguageList()
     languageList:EnableMouse(true)
     languageList:SetClampedToScreen(true)
     ns.UIKit:ApplySurface(languageList, Theme.bgPrimary, Theme.accent)
+    if ns.Skin then ns.Skin.Card(languageList) end
     languageList.rows = {}
     for index, code in ipairs(ns.LANGUAGE_ORDER) do
         local row = CreateFrame("Button", nil, languageList)
@@ -678,6 +685,7 @@ function SettingsDialog.toggleAdvanced()
         advancedFrame:SetClampedToScreen(true)
         advancedFrame:EnableMouse(true)
         ns.UIKit:ApplySurface(advancedFrame, Theme.bgPrimary, Theme.accent)
+        if ns.Skin then ns.Skin.Window(advancedFrame) end
         advancedFrame.titleText = ns.UIKit:CreateLabel(advancedFrame, "GameFontNormalLarge", "TOPLEFT", advancedFrame, "TOPLEFT", 20, -16, Theme.accent)
         local close = SettingsDialog.createButton(advancedFrame, 24, 24, "x", function() advancedFrame:Hide() end)
         close:SetPoint("TOPRIGHT", -10, -10)
@@ -728,6 +736,7 @@ function SettingsDialog.build()
         if advancedFrame then advancedFrame:Hide() end
     end)
     ns.UIKit:ApplySurface(configFrame, Theme.bgPrimary, Theme.border)
+    if ns.Skin then ns.Skin.Window(configFrame) end
     tinsert(UISpecialFrames, "EzWoWFontChangerSettings")
 
     local accentLine = configFrame:CreateTexture(nil, "ARTWORK")
@@ -735,6 +744,7 @@ function SettingsDialog.build()
     accentLine:SetPoint("TOPLEFT", 1, -1)
     accentLine:SetPoint("TOPRIGHT", -1, -1)
     accentLine:SetHeight(2)
+    if ns.Skin then ns.Skin.Rule(accentLine) end
 
     configFrame.titleText = ns.UIKit:CreateLabel(configFrame, "GameFontNormalLarge", "TOPLEFT", configFrame, "TOPLEFT", 18, -14, Theme.accent)
     configFrame.subtitle = ns.UIKit:CreateLabel(configFrame, "GameFontHighlightSmall", "TOPLEFT", configFrame, "TOPLEFT", 18, -36, Theme.textMuted)
